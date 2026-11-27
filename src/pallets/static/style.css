@@ -24,16 +24,11 @@ header nav a.logo img {
 
 footer {
   border-top: 1px solid var(--pico-muted-border-color);
-  font-size: 0.75rem;
+  font-size: medium;
   align-items: start;
-}
-
-footer ul {
-  display: grid;
-}
-
-footer ul li {
-  list-style-type: none;
+  &.grid {
+    grid-template-columns: repeat(auto-fit, minmax(20ch, 1fr));
+  }
 }
 
 .title-replace {
@@ -57,4 +52,24 @@ a.header-anchor > p {
 
 :is(h1, h2, h3, h4, h5, h6):hover > a.header-anchor > p {
   display: inline
+}
+
+.project-logotype {
+  display: inline-flex;
+  gap: 0.2em;
+  img {
+    height: 1em;
+  }
+  &:where(h1 *) {
+    font-size: 6rem;
+  }
+  &:where(h2 *) {
+    font-size: 3rem;
+  }
+}
+
+.grid-projects {
+  grid-template-columns: repeat(auto-fill, minmax(clamp(20ch, 25%, 100%), 1fr));
+  gap: 0;
+  row-gap: var(--pico-spacing);
 }

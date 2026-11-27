@@ -1,20 +1,18 @@
 {% extends "layout.html" %}
 
 {% block page %}
-  <section style="text-align: center;">
-    <h1 class="title-replace">{{ page.name }}</h1>
-    <img style="height: 6em;" src="/static/content/projects/{{ page.logo }}">
-  </section>
-  <nav>
-    <span></span>
+  <h1 style="text-align: center">
+    <span class="title-replace">{{ page.name }}</span>
+    {% with name=page.name.lower() %}
+      {% include "project-logotype.html" %}
+    {% endwith %}
+  </h1>
+  <nav style="justify-content: center">
     <ul>
       <li><a href="{{ page.docs }}">Documentation</a></li>
       <li><a href="{{ page.pypi }}">Releases on PyPI</a></li>
       <li><a href="{{ page.github }}">Source on GitHub</a></li>
     </ul>
-    <span></span>
   </nav>
-  <section>
-    {{ page.content_html | safe }}
-  </section>
+  {{ page.content_html | safe }}
 {% endblock %}

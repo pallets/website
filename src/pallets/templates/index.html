@@ -1,16 +1,18 @@
 {% extends "layout.html" %}
 
 {% block page %}
-  <section>
-    {{ page.content_html | safe }}
-  </section>
-  <section style="display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(16ch, 21%, 100%), 1fr)); gap: var(--pico-spacing);">
+  {{ page.content_html | safe }}
+  <ul class="unlist grid grid-projects">
     {% for title in ("Flask", "Quart", "Jinja", "Click", "Werkzeug", "ItsDangerous", "MarkupSafe") %}
       {% set name = title.lower() %}
-      <p>
-          <a href="projects/{{ name }}"><img src="/static/content/projects/{{ name }}-logo.svg" style="height: 3em;"></a>
-          <a href="projects/{{ name }}" class="contrast"><strong>{{ title }}</strong></a>
-      </p>
+      <li>
+        <a href="projects/{{ name }}">
+          <h2>
+            <span class="title-replace">{{ title }}</span>
+            {% include "project-logotype.html" %}
+          </h2>
+        </a>
+      </li>
     {% endfor %}
-  </section>
+    </ul>
 {% endblock %}
