@@ -5,8 +5,6 @@ Pallets-Eco project, **do not open a public issue**. To responsibly report a
 security issue, use GitHub's [security advisory system][gh-docs]. From the
 project's repository, click "Security" at the top, then click "Advisories" at
 the left, then click the green "New draft security advisory" button.
-Alternatively, you may email [security@palletsprojects.com](mailto:security@palletsprojects.com),
-and we will convert that to a GitHub security advisory.
 
 Be sure to include as much detail as necessary in your report. As with reporting
 normal issues, a minimal reproducible example will help the maintainers address
